@@ -1,0 +1,104 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Hosted runners on purpose: the repository is public, so a pull request from a fork must never run on our own runner.
+jobs:
+  lint-and-unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install ruff==0.17.3 pytest==9.2.0 pytest-cov==7.1.0 requests
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest --cov --cov-report=term-missing
+
+  # The files that import Frappe run here on a real bench with Frappe CRM, MariaDB and Redis, against a fake Binotel: no
+  # request leaves the runner. The passwords below belong to throwaway service containers of this job and protect nothing.
+  integration:
+    name: integration (Frappe 16, CRM)
+    runs-on: ubuntu-24.04  # pinned: the bench needs a stable system, not whatever `latest` is this month
+    timeout-minutes: 60
+    services:
+      mariadb:
+        image: mariadb:10.6
+        env:
+          MARIADB_ROOT_PASSWORD: ci-throwaway
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: System packages
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libcups2-dev
+      - name: MariaDB settings Frappe needs
+        run: |
+          mysql --ssl-mode=DISABLED --host 127.0.0.1 -uroot -pci-throwaway -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci';"
+      - name: Bench, CRM, site and app
+        run: |
+          pip install frappe-bench
+          cd ~
+          bench init frappe-bench --skip-assets --skip-redis-config-generation --python "$(which python)" --frappe-branch version-16
+          cd frappe-bench
+          bench set-config -g db_host 127.0.0.1
+          bench set-config -g redis_cache redis://127.0.0.1:6379
+          bench set-config -g redis_queue redis://127.0.0.1:6379
+          bench set-config -g redis_socketio redis://127.0.0.1:6379
+          bench get-app --skip-assets crm --branch version-16
+          bench new-site test_site --db-root-username root --db-root-password ci-throwaway --admin-password admin --no-mariadb-socket --mariadb-user-host-login-scope='%'
+          bench --site test_site install-app crm
+          bench get-app --skip-assets foss_binotel "$GITHUB_WORKSPACE"
+          bench --site test_site install-app foss_binotel
+          bench --site test_site migrate
+          bench --site test_site migrate
+          ./env/bin/pip install pytest==9.2.0
+      - name: Integration tests
+        # Frappe finds its log folder from the working directory: run from the bench's `sites` folder.
+        working-directory: /home/runner/frappe-bench/sites
+        env:
+          BINOTEL_SITE: test_site
+        run: ../env/bin/python -m pytest ../apps/foss_binotel/tests/integration -v
+      - name: Uninstall removes the settings, the custom field and the form scripts
+        working-directory: /home/runner/frappe-bench
+        run: |
+          bench --site test_site uninstall-app foss_binotel --yes --no-backup
+          left() {  # `bench execute` prints nothing for a count of 0
+            count=$(bench --site test_site execute frappe.db.count --args "$1")
+            test "${count:-0}" = "0"
+          }
+          left '["Custom Field", {"fieldname": "binotel_number"}]'
+          left '["CRM Form Script", {"name": ["like", "Binotel%"]}]'
+          left '["DocType", {"name": "Binotel Settings"}]'
+          left '["Singles", {"doctype": "Binotel Settings"}]'
+          left '["__Auth", {"doctype": "Binotel Settings"}]'

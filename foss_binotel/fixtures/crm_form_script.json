@@ -1,0 +1,35 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "CRM Form Script",
+  "dt": "CRM Lead",
+  "enabled": 0,
+  "is_standard": 1,
+  "modified": "2026-12-30 12:00:00.000000",
+  "name": "Binotel call button - Lead",
+  "script": "class CRMLead {\n  onRender() {\n    const number = () => this.doc.mobile_no || this.doc.phone\n    const run = () =>\n      this.call('foss_binotel.calls.make_call', { phone: number() })\n        .then(() => this.toast.success(__('Binotel is calling your phone. Answer it to be connected.')))\n        .catch((error) => this.toast.error(error.messages?.[0] || __('The call was not started.')))\n    const button = {\n      key: 'binotel',\n      label: __('Call via Binotel'),\n      icon: 'lucide-phone-call',\n      condition: () => Boolean(number()),\n      run,\n      onClick: run,\n    }\n    const add = (items) => [...items.filter((item) => item.key !== button.key), button]\n    this.quickActions = add(this.quickActions)\n    // the phone page of a lead or a deal has no quick actions, only a header menu\n    if (window.innerWidth < 768 && number()) this.header = add(this.header)\n  }\n}\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "CRM Form Script",
+  "dt": "CRM Deal",
+  "enabled": 0,
+  "is_standard": 1,
+  "modified": "2026-12-30 12:00:00.000000",
+  "name": "Binotel call button - Deal",
+  "script": "class CRMDeal {\n  onRender() {\n    const number = () => this.doc.mobile_no || this.doc.phone\n    const run = () =>\n      this.call('foss_binotel.calls.make_call', { phone: number() })\n        .then(() => this.toast.success(__('Binotel is calling your phone. Answer it to be connected.')))\n        .catch((error) => this.toast.error(error.messages?.[0] || __('The call was not started.')))\n    const button = {\n      key: 'binotel',\n      label: __('Call via Binotel'),\n      icon: 'lucide-phone-call',\n      condition: () => Boolean(number()),\n      run,\n      onClick: run,\n    }\n    const add = (items) => [...items.filter((item) => item.key !== button.key), button]\n    this.quickActions = add(this.quickActions)\n    // the phone page of a lead or a deal has no quick actions, only a header menu\n    if (window.innerWidth < 768 && number()) this.header = add(this.header)\n  }\n}\n",
+  "view": "Form"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "CRM Form Script",
+  "dt": "Contact",
+  "enabled": 0,
+  "is_standard": 1,
+  "modified": "2026-12-30 12:00:00.000000",
+  "name": "Binotel call button - Contact",
+  "script": "class Contact {\n  onRender() {\n    const number = () => this.doc.mobile_no || this.doc.phone\n    const run = () =>\n      this.call('foss_binotel.calls.make_call', { phone: number() })\n        .then(() => this.toast.success(__('Binotel is calling your phone. Answer it to be connected.')))\n        .catch((error) => this.toast.error(error.messages?.[0] || __('The call was not started.')))\n    const button = {\n      key: 'binotel',\n      label: __('Call via Binotel'),\n      icon: 'lucide-phone-call',\n      condition: () => Boolean(number()),\n      run,\n      onClick: run,\n    }\n    const add = (items) => [...items.filter((item) => item.key !== button.key), button]\n    this.quickActions = add(this.quickActions)\n  }\n}\n",
+  "view": "Form"
+ }
+]
