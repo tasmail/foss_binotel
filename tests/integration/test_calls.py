@@ -114,6 +114,68 @@ def test_the_player_gets_a_fresh_address_that_is_never_stored(recorded, binotel,
 	assert fetched[-1] == "https://records.example.com/second.mp3"
 
 
+def by_hand(**values):
+	return {
+		"doctype": "CRM Call Log",
+		"type": "Incoming",
+		"status": "Completed",
+		"from": "1",
+		"to": "2",
+		**values,
+	}
+
+
+INSERT = "/api/method/frappe.client.insert"
+RENAME = "/api/method/frappe.client.rename_doc"
+
+
+@pytest.mark.parametrize("call_id", ["binotel-555", "BINOTEL-555", " binotel-555"])
+def test_a_user_cannot_invent_a_binotel_call(settings, binotel, fetched, call_id):
+	marked = {"recording_url": "binotel:555"}
+	for values in ({}, marked, {**marked, "flags": {"in_binotel_webhook": 1, "ignore_validate": 1}}):
+		doc = by_hand(id=call_id, **values)
+		response = http("POST", INSERT, json={"doc": doc}, user=SELLER)
+		assert response.status_code == 417
+	assert frappe.db.count("CRM Call Log") == 0
+	assert http("GET", f"{PLAY}binotel-555", user=SELLER).status_code == 404
+	assert binotel.requests == [] and fetched == []
+
+
+@pytest.mark.parametrize("new", ["binotel-777", "Binotel-777", " binotel-777"])
+def test_a_user_cannot_rename_a_call_to_another_binotel_call(recorded, binotel, fetched, new):
+	other = frappe.get_doc(by_hand()).insert()
+	frappe.db.commit()
+	for old in (recorded, other.name):
+		form = {"doctype": "CRM Call Log", "old_name": old, "new_name": new}
+		assert http("POST", RENAME, data=form, user=SELLER).status_code == 417
+	form = {"doctype": "CRM Call Log", "old_name": other.name, "new_name": recorded, "merge": 1}
+	assert http("POST", RENAME, data=form, user=SELLER).status_code == 417
+	assert set(frappe.get_all("CRM Call Log", pluck="name")) == {recorded, other.name}
+	assert binotel.requests == [] and fetched == []
+
+
+def test_the_marker_cannot_be_written_and_the_rest_of_a_call_can(recorded):
+	other = frappe.get_doc(by_hand()).insert()
+	frappe.set_user(SELLER)
+	other.recording_url = "binotel:555"
+	with pytest.raises(frappe.ValidationError, match="cannot be set by hand"):
+		other.save()
+	call = frappe.get_doc("CRM Call Log", recorded)
+	call.status = "Busy"
+	call.save()
+	call.recording_url = "https://other.example.com/call.mp3"
+	with pytest.raises(frappe.ValidationError, match="cannot be set by hand"):
+		call.save()
+
+
+def test_a_look_alike_name_in_the_database_plays_nothing(settings, binotel, fetched):
+	log = frappe.get_doc(by_hand(recording_url="https://other.example.com/call.mp3")).insert()
+	frappe.db.set_value("CRM Call Log", log.name, {"name": "bínotel-555", "recording_url": "binotel:555"})
+	frappe.db.commit()
+	http("GET", f"{PLAY}binotel-555", user=SELLER)
+	assert binotel.requests == []
+
+
 def test_no_read_permission_no_recording(recorded, binotel, fetched):
 	assert http("GET", PLAY + recorded).status_code == 403
 	assert http("GET", PLAY + recorded, user=OUTSIDER).status_code == 403

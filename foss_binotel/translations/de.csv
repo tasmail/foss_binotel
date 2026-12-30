@@ -29,3 +29,4 @@ Binotel is switched off. An administrator switches it on in Binotel Settings.,Bi
 "Your internal number of Binotel is not set. An administrator sets it in Desk, in your CRM Telephony Agent record.",Ihre interne Binotel-Nummer ist nicht hinterlegt. Ein Administrator trägt sie im Desk in Ihrem Datensatz „CRM Telephony Agent“ ein.
 {0} is not a valid phone number.,{0} ist keine gültige Telefonnummer.
 Binotel has no recording of this call.,Binotel hat keine Aufzeichnung dieses Anrufs.
+The number and the recording of a Binotel call cannot be set by hand.,Nummer und Aufzeichnung eines Binotel-Anrufs können nicht von Hand gesetzt werden.

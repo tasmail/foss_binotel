@@ -1,7 +1,6 @@
 # AGENTS.md
 
-Rules for AI coding agents and humans working in this repository. The app is the telephony part of item 8 of
-`docs/roadmap-ukraine-gaps.md` in `tasmail/erpnext-infra`; the rules of that repository's `AGENTS.md` apply here too.
+Rules for AI coding agents and humans working in this repository.
 
 ## Scope
 

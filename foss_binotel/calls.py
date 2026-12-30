@@ -54,19 +54,45 @@ def number_to_dial(phone):
 def get_recording_url(call_log_name: str):
 	"""Replaces the CRM's method of the same name: gives a Binotel call its fresh recording address, then lets the CRM's
 	own method check, fetch and stream it. Every other call goes straight there."""
-	marker = frappe.db.get_value("CRM Call Log", call_log_name, "recording_url") or ""
-	if not call_log_name.startswith(ID_PREFIX) or not marker.startswith(RECORDING_MARKER):
+	# the stored name, not the one of the request: the database compares names without case and accents
+	name, marker = frappe.db.get_value("CRM Call Log", call_log_name, ["name", "recording_url"]) or ("", "")
+	if not name.startswith(ID_PREFIX) or not (marker or "").startswith(RECORDING_MARKER):
 		return crm_api.get_recording_url(call_log_name)
 
-	frappe.has_permission("CRM Call Log", "read", call_log_name, throw=True)
-	url = recording_url(call_log_name.removeprefix(ID_PREFIX))
+	frappe.has_permission("CRM Call Log", "read", name, throw=True)
+	url = recording_url(name.removeprefix(ID_PREFIX))
 	try:
 		# for the CRM's method only, never committed
-		frappe.db.set_value("CRM Call Log", call_log_name, "recording_url", url, update_modified=False)
-		return crm_api.get_recording_url(call_log_name)
+		frappe.db.set_value("CRM Call Log", name, "recording_url", url, update_modified=False)
+		return crm_api.get_recording_url(name)
 	finally:
 		frappe.db.rollback()
-		frappe.clear_document_cache("CRM Call Log", call_log_name)
+		frappe.clear_document_cache("CRM Call Log", name)
+
+
+def validate_call_log(doc, method=None):
+	"""Only the webhook makes a Binotel call and its recording marker. Otherwise a user could name a call of their own
+	after any call id and play that recording. The flag is not one of the document: a request may bring those."""
+	if frappe.flags.in_binotel_webhook:
+		return
+	before = doc.get_doc_before_save()
+	old, new = (before and before.recording_url) or "", doc.recording_url or ""
+	marked = old.startswith(RECORDING_MARKER) or new.startswith(RECORDING_MARKER)
+	if (doc.is_new() and is_binotel_name(doc.name)) or (marked and old != new):
+		refuse()
+
+
+def before_rename_call_log(doc, method, old, new, merge=False):
+	if is_binotel_name(new):
+		refuse()
+
+
+def is_binotel_name(name):
+	return str(name).strip().lower().startswith(ID_PREFIX)
+
+
+def refuse():
+	frappe.throw(_("The number and the recording of a Binotel call cannot be set by hand."))
 
 
 def recording_url(call_id):

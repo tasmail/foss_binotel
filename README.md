@@ -45,6 +45,8 @@ the request. Correct the `X-Forwarded-For` header of the proxy; the app never ac
   the request. An Error Log entry names the call id or the refused address.
 - A call is committed before Binotel hears "success"; a failure is answered with an error, and Binotel repeats the request.
 - The secret is a Password field, sent only in the body of a request to `api.binotel.com`, never in a URL, a log or an error.
+- Only the webhook makes a call log named `binotel-…` and marks its recording; a user can neither create nor rename one to
+  such a name nor set the marker, so no one can ask for the recording of a call they invented.
 - Recordings go through the CRM's own proxy with its permission check and its protection against internal addresses.
 
 ## Not confirmed yet

@@ -126,7 +126,11 @@ def write_call_log(call):
 	)
 	if matches := find_by_phone(client):
 		log.link_with_reference_doc(matches[0]["doctype"], matches[0]["docname"])
-	log.save(ignore_permissions=True)
+	frappe.flags.in_binotel_webhook = True  # see calls.validate_call_log
+	try:
+		log.save(ignore_permissions=True)
+	finally:
+		frappe.flags.in_binotel_webhook = False
 
 
 def user_of(internal_number):
