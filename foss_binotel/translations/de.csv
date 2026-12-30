@@ -1,0 +1,31 @@
+Binotel Telephony,Binotel-Telefonie
+Binotel Settings,Binotel-Einstellungen
+"While off, requests from Binotel are refused and calls cannot be started.","Solange ausgeschaltet, werden Anfragen von Binotel abgelehnt und Anrufe können nicht gestartet werden."
+Connection,Verbindung
+Binotel support (support@binotel.ua) issues the key and the secret of your company.,Schlüssel und Geheimnis Ihres Unternehmens erhalten Sie vom Binotel-Support (support@binotel.ua).
+Check connection,Verbindung prüfen
+Secret,Geheimnis
+Addresses for Binotel,Adressen für Binotel
+"Save this form, then send both addresses to Binotel support and ask to register them. Keep them private. Callers are found by phone number; numbers saved without the country code are found only when the country of this site is Ukraine.","Speichern Sie dieses Formular, senden Sie dann beide Adressen an den Binotel-Support und bitten Sie um die Registrierung. Halten Sie sie geheim. Anrufer werden anhand der Telefonnummer gefunden; ohne Ländervorwahl gespeicherte Nummern nur dann, wenn das Land dieser Website die Ukraine ist."
+API CALL SETTINGS address,Adresse für API CALL SETTINGS
+API CALL COMPLETED address,Adresse für API CALL COMPLETED
+Protection of the addresses,Schutz der Adressen
+Webhook key,Webhook-Schlüssel
+Part of both addresses. Clear it and save to get a new one: the old addresses stop working at once.,"Teil beider Adressen. Leeren Sie das Feld und speichern Sie, um einen neuen zu erhalten: Die alten Adressen funktionieren sofort nicht mehr."
+Allowed server addresses,Zugelassene Serveradressen
+"The servers of Binotel, one IP address or network per line. Requests from any other address are refused; an empty list refuses all.","Die Server von Binotel, eine IP-Adresse oder ein Netz pro Zeile. Anfragen von anderen Adressen werden abgelehnt; eine leere Liste lehnt alle ab."
+"{0} covers private addresses. A request from a private address hides its real sender, so it is never accepted.","{0} umfasst private Adressen. Eine private Adresse verbirgt den wirklichen Absender, daher wird eine solche Anfrage nie angenommen."
+Enter the key and the secret of Binotel first.,Geben Sie zuerst Schlüssel und Geheimnis von Binotel ein.
+The connection to Binotel works.,Die Verbindung zu Binotel funktioniert.
+Binotel does not answer now. Try again in a few minutes.,Binotel antwortet gerade nicht. Versuchen Sie es in einigen Minuten erneut.
+Binotel internal number,Interne Binotel-Nummer
+"The employee's number in Binotel, for example 901. Calls are started from it and written to this user.","Die Nummer des Mitarbeiters bei Binotel, zum Beispiel 901. Von ihr werden Anrufe gestartet und über sie diesem Benutzer zugeordnet."
+Create lead,Lead anlegen
+Open in CRM,Im CRM öffnen
+Call via Binotel,Über Binotel anrufen
+Binotel is calling your phone. Answer it to be connected.,"Binotel ruft Ihr Telefon an. Nehmen Sie ab, um verbunden zu werden."
+The call was not started.,Der Anruf wurde nicht gestartet.
+Binotel is switched off. An administrator switches it on in Binotel Settings.,Binotel ist ausgeschaltet. Ein Administrator schaltet es in den Binotel-Einstellungen ein.
+"Your internal number of Binotel is not set. An administrator sets it in Desk, in your CRM Telephony Agent record.",Ihre interne Binotel-Nummer ist nicht hinterlegt. Ein Administrator trägt sie im Desk in Ihrem Datensatz „CRM Telephony Agent“ ein.
+{0} is not a valid phone number.,{0} ist keine gültige Telefonnummer.
+Binotel has no recording of this call.,Binotel hat keine Aufzeichnung dieses Anrufs.

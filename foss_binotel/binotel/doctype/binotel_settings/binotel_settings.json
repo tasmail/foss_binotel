@@ -1,0 +1,115 @@
+{
+ "actions": [],
+ "creation": "2026-12-30 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "connection_section",
+  "api_key",
+  "check_connection",
+  "column_break_secret",
+  "api_secret",
+  "webhooks_section",
+  "call_settings_url",
+  "call_completed_url",
+  "protection_section",
+  "webhook_key",
+  "allowed_addresses"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled",
+   "default": "0",
+   "description": "While off, requests from Binotel are refused and calls cannot be started."
+  },
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection",
+   "description": "Binotel support (support@binotel.ua) issues the key and the secret of your company."
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Data",
+   "label": "Key",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "check_connection",
+   "fieldtype": "Button",
+   "label": "Check connection",
+   "options": "check_connection"
+  },
+  {
+   "fieldname": "column_break_secret",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "api_secret",
+   "fieldtype": "Password",
+   "label": "Secret",
+   "mandatory_depends_on": "enabled"
+  },
+  {
+   "fieldname": "webhooks_section",
+   "fieldtype": "Section Break",
+   "label": "Addresses for Binotel",
+   "description": "Save this form, then send both addresses to Binotel support and ask to register them. Keep them private. Callers are found by phone number; numbers saved without the country code are found only when the country of this site is Ukraine."
+  },
+  {
+   "fieldname": "call_settings_url",
+   "fieldtype": "Small Text",
+   "label": "API CALL SETTINGS address",
+   "is_virtual": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "call_completed_url",
+   "fieldtype": "Small Text",
+   "label": "API CALL COMPLETED address",
+   "is_virtual": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "protection_section",
+   "fieldtype": "Section Break",
+   "label": "Protection of the addresses",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "webhook_key",
+   "fieldtype": "Password",
+   "label": "Webhook key",
+   "description": "Part of both addresses. Clear it and save to get a new one: the old addresses stop working at once."
+  },
+  {
+   "fieldname": "allowed_addresses",
+   "fieldtype": "Small Text",
+   "label": "Allowed server addresses",
+   "default": "194.88.218.116\n194.88.218.114\n194.88.218.117\n194.88.218.118\n194.88.219.67\n194.88.219.78\n194.88.219.70\n194.88.219.71\n194.88.219.72\n194.88.219.79\n194.88.219.80\n194.88.219.81\n194.88.219.82\n194.88.219.83\n194.88.219.84\n194.88.219.85\n194.88.219.86\n194.88.219.87\n194.88.219.88\n194.88.219.89\n194.88.219.92\n194.88.218.119\n194.88.218.120\n185.100.66.145\n185.100.66.146\n185.100.66.147",
+   "description": "The servers of Binotel, one IP address or network per line. Requests from any other address are refused; an empty list refuses all."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-30 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Binotel",
+ "name": "Binotel Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0
+}

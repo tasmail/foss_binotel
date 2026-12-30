@@ -1,0 +1,45 @@
+[project]
+name = "foss_binotel"
+authors = [{ name = "Andrii Tkachenko", email = "foss@foss.ua" }]
+description = "Binotel telephony for Frappe CRM v16: who is calling, the call log, the call button and recordings"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { file = "LICENSE" }
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+# Declared for bench, not as a pip dependency: pip could resolve the wrong `frappe` package from PyPI.
+[tool.bench.frappe-dependencies]
+frappe = ">=16.68.0,<17.0.0"
+crm = ">=16.10.0,<17.0.0"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.format]
+indent-style = "tab"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.coverage.run]
+source = ["foss_binotel"]
+branch = true
+# These files import Frappe at module level, so they need a bench: they run in the integration job of CI.
+omit = [
+	"foss_binotel/hooks.py",
+	"foss_binotel/calls.py",
+	"foss_binotel/setup.py",
+	"foss_binotel/webhooks.py",
+	"foss_binotel/binotel/doctype/*/*.py",
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true

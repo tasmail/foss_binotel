@@ -1,0 +1,31 @@
+Binotel Telephony,Телефонія Binotel
+Binotel Settings,Налаштування Binotel
+"While off, requests from Binotel are refused and calls cannot be started.","Поки вимкнено, запити від Binotel відхиляються, а дзвінки не можна розпочати."
+Connection,Підключення
+Binotel support (support@binotel.ua) issues the key and the secret of your company.,Ключ і секрет вашої компанії видає підтримка Binotel (support@binotel.ua).
+Check connection,Перевірити підключення
+Secret,Секрет
+Addresses for Binotel,Адреси для Binotel
+"Save this form, then send both addresses to Binotel support and ask to register them. Keep them private. Callers are found by phone number; numbers saved without the country code are found only when the country of this site is Ukraine.","Збережіть форму, потім надішліть обидві адреси в підтримку Binotel і попросіть їх зареєструвати. Нікому іншому їх не показуйте. Клієнта знаходимо за номером телефону; номери, записані без коду країни, знаходяться, лише якщо країна цього сайту — Україна."
+API CALL SETTINGS address,Адреса API CALL SETTINGS
+API CALL COMPLETED address,Адреса API CALL COMPLETED
+Protection of the addresses,Захист адрес
+Webhook key,Ключ вебхуків
+Part of both addresses. Clear it and save to get a new one: the old addresses stop working at once.,"Частина обох адрес. Очистьте поле й збережіть форму, щоб отримати новий ключ: старі адреси одразу перестануть працювати."
+Allowed server addresses,Дозволені адреси серверів
+"The servers of Binotel, one IP address or network per line. Requests from any other address are refused; an empty list refuses all.","Сервери Binotel, по одній IP-адресі або мережі в рядку. Запити з інших адрес відхиляються; порожній список відхиляє всі."
+"{0} covers private addresses. A request from a private address hides its real sender, so it is never accepted.","{0} охоплює приватні адреси. За приватною адресою не видно справжнього відправника, тому такі запити ніколи не приймаються."
+Enter the key and the secret of Binotel first.,Спочатку введіть ключ і секрет Binotel.
+The connection to Binotel works.,Підключення до Binotel працює.
+Binotel does not answer now. Try again in a few minutes.,Binotel зараз не відповідає. Спробуйте ще раз за кілька хвилин.
+Binotel internal number,Внутрішній номер Binotel
+"The employee's number in Binotel, for example 901. Calls are started from it and written to this user.","Номер співробітника в Binotel, наприклад 901. З нього починаються дзвінки, і за ним вони записуються на цього користувача."
+Create lead,Створити лід
+Open in CRM,Відкрити в CRM
+Call via Binotel,Подзвонити через Binotel
+Binotel is calling your phone. Answer it to be connected.,"Binotel дзвонить на ваш телефон. Візьміть слухавку, і вас з’єднають."
+The call was not started.,Дзвінок не розпочато.
+Binotel is switched off. An administrator switches it on in Binotel Settings.,Binotel вимкнено. Адміністратор вмикає його в налаштуваннях Binotel.
+"Your internal number of Binotel is not set. An administrator sets it in Desk, in your CRM Telephony Agent record.","Ваш внутрішній номер Binotel не вказано. Адміністратор вказує його в Desk, у вашому записі «CRM Telephony Agent»."
+{0} is not a valid phone number.,{0} — неправильний номер телефону.
+Binotel has no recording of this call.,У Binotel немає запису цієї розмови.

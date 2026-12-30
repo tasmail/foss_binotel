@@ -1,0 +1,15 @@
+[
+ {
+  "description": "The employee's number in Binotel, for example 901. Calls are started from it and written to this user.",
+  "docstatus": 0,
+  "doctype": "Custom Field",
+  "dt": "CRM Telephony Agent",
+  "fieldname": "binotel_number",
+  "fieldtype": "Data",
+  "insert_after": "exotel_number",
+  "label": "Binotel internal number",
+  "modified": "2026-12-30 12:00:00.000000",
+  "module": "Binotel",
+  "name": "CRM Telephony Agent-binotel_number"
+ }
+]
